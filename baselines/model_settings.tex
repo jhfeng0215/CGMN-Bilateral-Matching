@@ -1,0 +1,73 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Model settings and references. Preprocessing and any feature selection were fitted using the training partition only.}
+\label{tab:model_settings}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lp{3.6cm}p{12.2cm}}
+\toprule
+\textbf{Model} & \textbf{Literature} & \textbf{Setting} \\
+\midrule
+Decision Tree
+& \citet{safavian1991survey}
+& criterion = Gini, splitter = best, max depth = 10, min samples split = 20, min samples leaf = 10. \\
+
+AdaBoost
+& \citet{freund1997decision}
+& number of estimators = 200, learning rate = 1.0, algorithm = SAMME.R. \\
+
+Random Forest
+& \citet{breiman2001random}
+& number of estimators = 200, criterion = Gini, max depth = 9, min samples split = 10, min samples leaf = 5, max features = square root, bootstrap = true. \\
+
+XGBoost
+& \citet{chen2016xgboost}
+& learning rate = 0.1, number of estimators = 200, max depth = 7. \\
+
+LightGBM
+& \citet{ke2017lightgbm}
+& boosting type = GBDT, learning rate = 0.1, max depth = $-1$, number of estimators = 200. \\
+
+DNN
+& \citet{guo2024explainable}
+& learning rate = $5\times10^{-4}$, batch size = 64, hidden dimension = 128, embedding dimension = 32, number of layers = 4. \\
+
+TabM
+& \citet{gorishniy2025tabm}
+& architecture = TabM, ensemble size $k=32$; numerical embedding = PLR with 77 frequencies, frequency scale = 0.0443136, embedding dimension = 34, lite mode = true; MLP backbone with 2 blocks, block width = 384, dropout = 0.1; learning rate = $3\times10^{-4}$, weight decay = $10^{-5}$, max epochs = 100, batch size = 512. \\
+
+TabPFN
+& \citet{hollmann2025accurate}
+& pretrained inference without gradient-based tuning; stratified training context size = 1,000; ensemble configurations = 32, inference batch size = 8, mixed preprocessing, feature-shift decoder = true, multiclass decoder = permutation; normalization = none, numerical policy = none, categorical policy = indices. For high-dimensional transplantation data, ANOVA Top-100 features were selected using the inner-training partition only. \\
+
+TabICL
+& \citet{qu2025tabicl}
+& pretrained checkpoint = TabICL classifier v1.1; number of estimators = 32, normalization ensemble = \{none, power\}, feature shuffle = Latin, class shift = true, outlier threshold = 4.0, softmax temperature = 0.9, average logits = true, hierarchical inference = true, automatic mixed precision = true, ensemble batch size = 8. For large datasets, a stratified inner-training context of 50,000 rows and query batches of 10,000 rows were used; all test rows were evaluated. \\
+
+TabTransformer
+& \citet{huang2020tabtransformer}
+& token dimension = 32, transformer depth = 6, number of heads = 8, attention dropout = 0.08, feed-forward dropout = 0.3; learning rate = $10^{-4}$, weight decay = $2\times10^{-4}$, max epochs = 100, batch size = 512; categorical policy = indices. \\
+
+FTTransformer
+& \citet{gorishniy2021revisiting}
+& number of layers = 3, token dimension = 192, number of heads = 8, feed-forward factor = $4/3$, attention dropout = 0.2, feed-forward dropout = 0.1, residual dropout = 0, activation = ReGLU, pre-normalization = false, initialization = Kaiming; learning rate = $10^{-4}$, weight decay = $10^{-5}$, max epochs = 100, batch size = 1,024; categorical policy = indices. \\
+
+AMFormer
+& \citet{cheng2024arithmetic}
+& dimension = 192, depth = 3, number of heads = 8, attention dropout = 0.2, feed-forward dropout = 0.1, groups = [54, 54, 54], sum tokens per group = [32, 16, 8], product tokens per group = [6, 6, 6], clustering = true, target mode = mix, token descent = false, special tokens = 2; learning rate = $10^{-4}$, weight decay = $10^{-5}$, max epochs = 100, batch size = 512. \\
+
+xRFM
+& \citet{beaglehole2025xrfm}
+& kernel = $\ell_2$, bandwidth = 10, regularization = $10^{-3}$, exponent = 1.0, interpolation parameter = 0, diagonal metric = false; maximum RFM iterations per leaf = 5, early stopping = true with multiplier 1.1, minimum subset size = 60,000, classification mode = prevalence; one-hot categorical encoding and standard numerical normalization. \\
+
+GNN
+& \citet{guo2024explainable}
+& learning rate = $5\times10^{-4}$, batch size = 64, hidden dimension = 128, embedding dimension = 32, number of layers = 3, number of heads = 8. \\
+
+CGMN
+& --
+& learning rate = $10^{-4}$, batch size = 32, hidden dimension = 128, embedding dimension = 32, number of layers = 1, number of heads = 8, $\lambda=10$. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
