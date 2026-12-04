@@ -19,3 +19,15 @@ The TALENT-derived files retain the upstream license in `tabular_models/LICENSE`
 ## Validation
 
 All included Python files pass `python -m compileall` after comment removal.
+
+## Reproducibility
+
+The complete model settings used in the experiments are documented in
+[`model_settings.tex`](model_settings.tex). The table distinguishes learned
+models from pretrained in-context models and records architecture, optimizer,
+batch-size, preprocessing, context-size, and inference settings.
+
+Shared evaluation settings were stratified 10-fold cross-validation with
+random state 42 and a 10% validation split drawn only from each outer training
+fold. Trainable neural baselines used at most 100 epochs. Preprocessing was fit
+on the inner-training partition only.
